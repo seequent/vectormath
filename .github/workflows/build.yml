@@ -1,7 +1,7 @@
 name: Build
 
 on:
-  push:  # TODO: remove
+  workflow_dispatch:
   release:
     types: [released]
 
