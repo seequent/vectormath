@@ -1,0 +1,37 @@
+name: Build
+
+on:
+  push:  # TODO: remove
+  release:
+    types: [released]
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  build-and-publish:
+    name: Build and publish release
+    runs-on: ubuntu-latest
+    permissions:
+      # Required for publishing release artifacts
+      contents: write
+      # Required for PyPI trusted publishing
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Note: uses .python-version file by default
+      - name: Set up Python
+        uses: actions/setup-python@v5
+
+      - name: Install dependencies
+        run: pip install --upgrade pip .
+
+      - name: Build wheel
+        run: python -m pip wheel --no-deps . -w dist
+
+      # TODO: uncomment
+      # - name: Publish wheel to PyPI
+      #   uses: pypa/gh-action-pypi-publish@release/v1
