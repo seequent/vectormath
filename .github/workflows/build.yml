@@ -1,7 +1,7 @@
 name: Build
 
 on:
-  push:  # TODO: remove
+  push:
   release:
     types: [released]
 
@@ -32,5 +32,6 @@ jobs:
       - name: Build wheel
         run: python -m pip wheel --no-deps . -w dist
 
-      - name: Publish wheel to PyPI
-        uses: pypa/gh-action-pypi-publish@release/v1
+      # Publish doesn't work since the repository doesn't have access to the "seequent" pypi account.
+      # - name: Publish wheel to PyPI
+      #   uses: pypa/gh-action-pypi-publish@release/v1
