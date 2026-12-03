@@ -10,10 +10,6 @@ vectormath
     :target: https://github.com/seequent/vectormath/blob/master/LICENSE
     :alt: MIT license
 
-.. image:: https://api.travis-ci.org/seequent/vectormath.svg?branch=master
-    :target: https://travis-ci.org/seequent/vectormath
-    :alt: Travis CI build status
-
 .. image:: https://codecov.io/gh/seequent/vectormath/branch/master/graph/badge.svg
     :target: https://codecov.io/gh/seequent/vectormath
     :alt: Code test coverage
@@ -113,4 +109,4 @@ This example gives a brief demonstration of some of the notable features of
     print(type(v_array[1:, 1:]))      # >> numpy.ndarray
 
 
-Current version: v0.2.2
+Current version: v0.2.3
